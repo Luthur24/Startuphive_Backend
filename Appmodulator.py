@@ -4,7 +4,7 @@
 import os
 
 # ── DATABASE ────────────────────────────────────────────────────
-_db_url = os.environ.get('DATABASE_URL', '')
+_db_url = "postgresql://neondb_owner:npg_96uaFNzMpyPB@ep-jolly-salad-bhbu6pao-pooler.c-10.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require" 
 
 if _db_url:
     import urllib.parse as _up
