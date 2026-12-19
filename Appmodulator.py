@@ -1,25 +1,23 @@
-# ═══════════════════════════════════════════════════════════════
-# APPMODULATOR.PY — Treℵds Platform Configuration
-# ═══════════════════════════════════════════════════════════════
 import os
+import urllib.parse as _up
 
-# ── DATABASE ────────────────────────────────────────────────────
-_db_url = "postgresql://neondb_owner:npg_96uaFNzMpyPB@ep-jolly-salad-bhbu6pao-pooler.c-10.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require" 
+_db_url = os.environ.get('DATABASE_URL', '')
 
 if _db_url:
-    import urllib.parse as _up
     _r          = _up.urlparse(_db_url)
     DB_HOST     = _r.hostname
     DB_NAME     = _r.path.lstrip('/').split('?')[0]
     DB_USER     = _r.username
     DB_PASSWORD = _r.password
     DB_PORT     = _r.port or 5432
+    DB_SSLMODE  = "require"
 else:
-    DB_HOST     = "dpg-d70himndiees73dlbeig-a.frankfurt-postgres.render.com"
+    DB_HOST     = "localhost"
     DB_NAME     = "trends_db2"
-    DB_USER     = "trends_db2_user"
-    DB_PASSWORD = "h5NO8WY8nxLF64WSM7jwYZ7b8B7dCOiR"
+    DB_USER     = "postgres"
+    DB_PASSWORD = ""
     DB_PORT     = 5432
+    DB_SSLMODE  = "prefer"
 
 # ── CLOUDINARY ──────────────────────────────────────────────────
 CLOUDINARY_CLOUD_NAME = os.environ.get('CLOUDINARY_CLOUD_NAME', 'ddusfl7pi')
