@@ -13,11 +13,14 @@ app = Flask(__name__)
 CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 # ── CONFIG ────────────────────────────────────────────────────
-DB_HOST     = "pg-235735e2-ub7499710-7253.j.aivencloud.com"
-DB_NAME     = "defaultdb"
-DB_USER     = "avnadmin"
-DB_PASSWORD = "AVNS_q_zR9FvhvJHJGbiL0zp"
-DB_PORT     = 11602
+import os
+from urllib.parse import urlparse
+_u = urlparse(os.environ["DATABASE_URL"])
+DB_HOST = _u.hostname
+DB_NAME = _u.path.lstrip("/")
+DB_USER = _u.username
+DB_PASSWORD = _u.password
+DB_PORT = _u.port or 5432
 CLOUDINARY_CLOUD_NAME = "ddusfl7pi"
 CLOUDINARY_API_KEY    = "599965682593626"
 CLOUDINARY_API_SECRET = "pUcb90_1jtv-rDlHXRRsfDcBK5k"
